@@ -159,7 +159,7 @@ export function DOsPage() {
                           <button type="button" onClick={() => openModal(d)} className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-navy" title="Edit DO">
                             <Pencil className="h-4 w-4" />
                           </button>
-                          <button type="button" onClick={() => toggleActive(d)} className="text-xs font-semibold text-forest-700 hover:underline">
+                          <button type="button" onClick={() => toggleActive(d)} className="text-xs font-semibold text-primary-700 hover:underline">
                             {d.is_active ? 'Deactivate' : 'Activate'}
                           </button>
                         </div>
@@ -207,7 +207,7 @@ export function DOsPage() {
             </div>
           </div>
           <label className="inline-flex items-center gap-2 text-sm text-slate-700">
-            <input type="checkbox" className="rounded border-slate-300 text-forest-700" {...form.register('is_active')} />
+            <input type="checkbox" className="rounded border-slate-300 text-primary-700" {...form.register('is_active')} />
             Active account
           </label>
           <div className="flex justify-end gap-2 pt-2">

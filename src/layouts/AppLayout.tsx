@@ -124,8 +124,8 @@ export function AppLayout() {
             className={({ isActive }) =>
               `flex items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
                 isActive
-                  ? 'bg-forest-700 text-white shadow-sm'
-                  : 'text-emerald-50/85 hover:bg-white/10 hover:text-white'
+                  ? 'bg-primary-700 text-white shadow-sm'
+                  : 'text-sky-100/85 hover:bg-white/10 hover:text-white'
               }`
             }
           >
@@ -134,7 +134,7 @@ export function AppLayout() {
               <span>{item.label}</span>
             </span>
             {item.badge !== undefined && (
-              <span className="rounded-full bg-emerald-400/20 px-2 py-0.5 text-[11px] font-semibold text-emerald-100">
+              <span className="rounded-full bg-sky-400/20 px-2 py-0.5 text-[11px] font-semibold text-sky-100">
                 {item.badge}
               </span>
             )}
@@ -147,14 +147,14 @@ export function AppLayout() {
   return (
     <div className="flex min-h-screen bg-surface">
       {/* Desktop Sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col bg-forest-900 text-white lg:flex">
+      <aside className="hidden w-64 shrink-0 flex-col bg-primary-950 text-white lg:flex">
         <div className="flex h-16 items-center gap-3 border-b border-white/10 px-5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/30">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-400/20 text-sky-200 ring-1 ring-sky-300/30">
             <ShieldCheck className="h-5 w-5" />
           </div>
           <div className="min-w-0">
             <p className="truncate text-base font-bold tracking-tight">LeadTrack</p>
-            <p className="truncate text-[11px] text-emerald-200/75">Insurance Sales CRM</p>
+            <p className="truncate text-[11px] text-sky-100/75">Insurance Sales CRM</p>
           </div>
         </div>
         {renderNavLinks()}
@@ -163,15 +163,15 @@ export function AppLayout() {
             <button
               type="button"
               onClick={promptInstall}
-              className="mb-3 flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-500 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-600"
+              className="mb-3 flex w-full items-center justify-center gap-2 rounded-lg bg-primary-700 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-primary-800"
             >
               <Download className="h-4 w-4" />
               Install App
             </button>
           )}
-          <div className="rounded-lg bg-white/5 px-3 py-2.5 text-xs text-emerald-100/80">
+          <div className="rounded-lg bg-white/5 px-3 py-2.5 text-xs text-sky-100/80">
             <p className="font-semibold text-white">{user ? ROLE_LABELS[user.role] : ''}</p>
-            <p className="mt-0.5 truncate text-[11px] text-emerald-200/70">{user?.email}</p>
+            <p className="mt-0.5 truncate text-[11px] text-sky-100/70">{user?.email}</p>
           </div>
         </div>
       </aside>
@@ -183,10 +183,10 @@ export function AppLayout() {
             className="fixed inset-0 bg-slate-900/50 backdrop-blur-[1px]"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <aside className="relative z-10 flex w-72 max-w-[82vw] flex-col bg-forest-900 text-white shadow-xl">
+          <aside className="relative z-10 flex w-72 max-w-[82vw] flex-col bg-primary-950 text-white shadow-xl">
             <div className="flex h-16 items-center justify-between border-b border-white/10 px-5">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-300">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-400/20 text-sky-200">
                   <ShieldCheck className="h-5 w-5" />
                 </div>
                 <span className="text-base font-bold">LeadTrack</span>
@@ -195,7 +195,7 @@ export function AppLayout() {
                 type="button"
                 aria-label="Close navigation menu"
                 onClick={() => setMobileMenuOpen(false)}
-                className="rounded-lg p-1.5 text-emerald-100 hover:bg-white/10"
+                className="rounded-lg p-1.5 text-sky-100 hover:bg-white/10"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -206,7 +206,7 @@ export function AppLayout() {
                 <button
                   type="button"
                   onClick={promptInstall}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-500 px-3 py-2 text-xs font-semibold text-white"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary-700 px-3 py-2 text-xs font-semibold text-white hover:bg-primary-800"
                 >
                   <Download className="h-4 w-4" />
                   Install App
@@ -273,7 +273,7 @@ export function AppLayout() {
               >
                 <Bell className="h-5 w-5" />
                 {totalNotifs > 0 && (
-                  <span className="absolute right-1.5 top-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-emerald-600 px-1 text-[10px] font-bold text-white">
+                  <span className="absolute right-1.5 top-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-primary-700 px-1 text-[10px] font-bold text-white">
                     {totalNotifs > 9 ? '9+' : totalNotifs}
                   </span>
                 )}
@@ -322,7 +322,7 @@ export function AppLayout() {
                         className="flex w-full items-center justify-between px-4 py-3 text-left text-sm hover:bg-slate-50"
                       >
                         <span className="text-slate-700">Pending Meetings</span>
-                        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-800">
+                        <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">
                           {counts.pendingMeetings}
                         </span>
                       </button>
@@ -342,7 +342,7 @@ export function AppLayout() {
                 }}
                 className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-left transition-colors hover:bg-slate-50"
               >
-                <div className="flex h-7 w-7 items-center justify-center rounded-full bg-forest-800 text-xs font-bold text-white">
+                <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary-700 text-xs font-bold text-white">
                   {user?.full_name.slice(0, 2).toUpperCase()}
                 </div>
                 <div className="hidden min-w-0 sm:block">

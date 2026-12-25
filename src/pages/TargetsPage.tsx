@@ -183,7 +183,7 @@ export function TargetsPage() {
                 </div>
                 {canManage && (
                   <div className="flex items-center gap-1">
-                    <button type="button" onClick={() => openCreate(t)} className="rounded-lg px-2.5 py-1 text-xs font-medium text-forest-800 hover:bg-forest-50">
+                    <button type="button" onClick={() => openCreate(t)} className="rounded-lg px-2.5 py-1 text-xs font-medium text-primary-800 hover:bg-primary-50">
                       Edit
                     </button>
                     <button type="button" onClick={() => setDeleteItem(t)} className="rounded-lg p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600" aria-label="Delete target">
@@ -204,7 +204,7 @@ export function TargetsPage() {
                 </div>
                 <div>
                   <p className="text-[11px] uppercase tracking-wide text-slate-500">Achievement</p>
-                  <p className="text-lg font-bold text-forest-800">{t.achievement_pct}%</p>
+                  <p className="text-lg font-bold text-primary-800">{t.achievement_pct}%</p>
                 </div>
               </div>
 

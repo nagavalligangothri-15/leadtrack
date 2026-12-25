@@ -166,7 +166,7 @@ export function AgentsPage() {
                           <button type="button" onClick={() => openModal(ag)} className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-navy" title="Edit agent">
                             <Pencil className="h-4 w-4" />
                           </button>
-                          <button type="button" onClick={() => toggleActive(ag)} className="text-xs font-semibold text-forest-700 hover:underline">
+                          <button type="button" onClick={() => toggleActive(ag)} className="text-xs font-semibold text-primary-700 hover:underline">
                             {ag.is_active ? 'Deactivate' : 'Activate'}
                           </button>
                         </div>
@@ -216,7 +216,7 @@ export function AgentsPage() {
             </div>
             <div className="flex items-end pb-2">
               <label className="inline-flex items-center gap-2 text-sm text-slate-700">
-                <input type="checkbox" className="rounded border-slate-300 text-forest-700" {...form.register('is_active')} />
+                <input type="checkbox" className="rounded border-slate-300 text-primary-700" {...form.register('is_active')} />
                 Active account
               </label>
             </div>

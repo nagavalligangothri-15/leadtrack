@@ -51,14 +51,14 @@ export function LoginPage() {
   return (
     <div className="flex min-h-screen bg-surface">
       {/* Left Brand Panel */}
-      <div className="hidden w-1/2 flex-col justify-between bg-forest-900 p-12 text-white lg:flex">
+      <div className="hidden w-1/2 flex-col justify-between bg-primary-950 p-12 text-white lg:flex">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/30">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-400/20 text-sky-200 ring-1 ring-sky-300/30">
             <ShieldCheck className="h-6 w-6" />
           </div>
           <div>
             <p className="text-xl font-bold tracking-tight">LeadTrack</p>
-            <p className="text-xs text-emerald-200/80">Insurance Sales CRM</p>
+            <p className="text-xs text-sky-100/80">Insurance Sales CRM</p>
           </div>
         </div>
 
@@ -66,11 +66,11 @@ export function LoginPage() {
           <h2 className="text-3xl font-bold leading-tight tracking-tight">
             Structured lead tracking for high-performing insurance sales teams.
           </h2>
-          <p className="text-sm leading-relaxed text-emerald-100/80">
+          <p className="text-sm leading-relaxed text-sky-100/80">
             Built with strict three-tier role isolation for Master Admins, Development Officers,
             and Agents — powered by Supabase PostgreSQL Row Level Security.
           </p>
-          <div className="grid grid-cols-2 gap-3 pt-2 text-xs text-emerald-100">
+          <div className="grid grid-cols-2 gap-3 pt-2 text-xs text-sky-100">
             {[
               '8-Stage Visual Pipeline',
               'Immutable Stage History',
@@ -80,14 +80,14 @@ export function LoginPage() {
               'Role-Scoped CSV Export'
             ].map((feature) => (
               <div key={feature} className="flex items-center gap-2 rounded-lg bg-white/5 px-3 py-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                <span className="h-1.5 w-1.5 rounded-full bg-sky-300" />
                 <span>{feature}</span>
               </div>
             ))}
           </div>
         </div>
 
-        <p className="text-xs text-emerald-200/60">
+        <p className="text-xs text-sky-100/65">
           Fictional demonstration environment only. No real customer or insurer credentials are used.
         </p>
       </div>
@@ -96,7 +96,7 @@ export function LoginPage() {
       <div className="flex flex-1 flex-col items-center justify-center p-6 sm:p-10">
         <div className="w-full max-w-md space-y-6">
           <div className="flex items-center gap-2.5 lg:hidden">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-forest-800 text-emerald-300">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-800 text-sky-200">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <span className="text-lg font-bold text-navy">LeadTrack</span>
@@ -184,7 +184,7 @@ export function LoginPage() {
                     key={acct.id}
                     type="button"
                     onClick={() => handleDemoLogin(acct.id, acct.label)}
-                    className="flex w-full items-center justify-between rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-left transition-colors hover:border-forest-500 hover:bg-forest-50/50"
+                    className="flex w-full items-center justify-between rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-left transition-colors hover:border-primary-500 hover:bg-primary-50/50"
                   >
                     <div className="min-w-0">
                       <p className="text-sm font-semibold text-navy">{acct.label}</p>

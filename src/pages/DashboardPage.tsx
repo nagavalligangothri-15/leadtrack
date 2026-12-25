@@ -239,7 +239,7 @@ export function DashboardPage() {
           <StatCard label="Total Leads" value={metrics.totalLeads} icon={<FileText className="h-5 w-5" />} tone="sky" onClick={() => navigate('/leads')} />
           <StatCard label="Policies Issued" value={metrics.policiesIssued} subtitle={formatCurrency(metrics.totalIssuedPremium, currency)} icon={<CheckCircle2 className="h-5 w-5" />} tone="emerald" />
           <StatCard label="Lost Leads" value={metrics.lostLeads} icon={<XCircle className="h-5 w-5" />} tone="red" />
-          <StatCard label="Conversion Rate" value={`${metrics.conversionRate}%`} subtitle={`${metrics.staleLeads.length} stale leads`} icon={<TrendingUp className="h-5 w-5" />} tone="amber" />
+          <StatCard label="Conversion Rate" value={`${metrics.conversionRate}%`} subtitle={`${metrics.staleLeads.length} stale leads`} icon={<TrendingUp className="h-5 w-5" />} tone="highlight" />
         </div>
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
@@ -257,7 +257,7 @@ export function DashboardPage() {
                     <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: '#475569' }} />
                     <Tooltip />
                     <Legend />
-                    <Bar dataKey="Leads" fill="#14532D" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="Leads" fill="#0284C7" radius={[4, 4, 0, 0]} />
                     <Bar dataKey="Issued" fill="#10B981" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
@@ -294,7 +294,7 @@ export function DashboardPage() {
               <h3 className="text-base font-semibold text-navy">Organization Target vs Actual ({format(now, 'MMMM yyyy')})</h3>
               <p className="text-xs text-slate-500">Combined monthly progress across all Development Officer teams</p>
             </div>
-            <span className="text-sm font-bold text-forest-800">
+            <span className="text-sm font-bold text-primary-800">
               {metrics.totalActualPolicies} / {metrics.totalTargetPolicies} Policies ({metrics.targetAchievementPct}%)
             </span>
           </div>
@@ -307,7 +307,7 @@ export function DashboardPage() {
         <div className="card overflow-hidden">
           <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
             <h3 className="text-base font-semibold text-navy">Team Performance by Development Officer</h3>
-            <button type="button" onClick={() => navigate('/dos')} className="text-xs font-semibold text-forest-700 hover:underline">
+            <button type="button" onClick={() => navigate('/dos')} className="text-xs font-semibold text-primary-700 hover:underline">
               Manage DOs
             </button>
           </div>
@@ -330,7 +330,7 @@ export function DashboardPage() {
                     <td className="px-5 py-3.5 text-slate-600">{team.Leads}</td>
                     <td className="px-5 py-3.5 font-semibold text-emerald-700">{team.Issued}</td>
                     <td className="px-5 py-3.5">
-                      <span className="rounded-full bg-forest-50 px-2.5 py-0.5 text-xs font-semibold text-forest-800">
+                      <span className="rounded-full bg-primary-50 px-2.5 py-0.5 text-xs font-semibold text-primary-800">
                         {team.conversion}%
                       </span>
                     </td>
@@ -377,7 +377,7 @@ export function DashboardPage() {
               <h3 className="text-base font-semibold text-navy">Team Target vs Actual ({format(now, 'MMMM yyyy')})</h3>
               <p className="text-xs text-slate-500">Counts only unique active team leads in Policy Issued stage</p>
             </div>
-            <span className="text-sm font-bold text-forest-800">
+            <span className="text-sm font-bold text-primary-800">
               {metrics.totalActualPolicies} / {metrics.totalTargetPolicies} Policies ({metrics.targetAchievementPct}%)
             </span>
           </div>
@@ -394,7 +394,7 @@ export function DashboardPage() {
                 <h3 className="text-base font-semibold text-navy">Agent Performance</h3>
                 <p className="text-xs text-slate-500">Current month target progress and conversion rates</p>
               </div>
-              <span className="rounded-full bg-forest-50 px-3 py-1 text-xs font-semibold text-forest-800">
+              <span className="rounded-full bg-primary-50 px-3 py-1 text-xs font-semibold text-primary-800">
                 Team Target: {metrics.totalActualPolicies}/{metrics.totalTargetPolicies} ({metrics.targetAchievementPct}%)
               </span>
             </div>
@@ -411,7 +411,7 @@ export function DashboardPage() {
                           {ag.totalLeads} leads · {ag.issued} issued · {ag.staleCount} stale · {ag.conversion}% conv.
                         </p>
                       </div>
-                      <span className="text-xs font-semibold text-forest-800">
+                      <span className="text-xs font-semibold text-primary-800">
                         {ag.actualPeriod} / {ag.target} target policies
                       </span>
                     </div>
@@ -425,7 +425,7 @@ export function DashboardPage() {
           <div className="card p-5">
             <div className="mb-3 flex items-center justify-between">
               <h3 className="text-base font-semibold text-navy">Upcoming Meetings</h3>
-              <button type="button" onClick={() => navigate('/meetings')} className="text-xs font-semibold text-forest-700 hover:underline">
+              <button type="button" onClick={() => navigate('/meetings')} className="text-xs font-semibold text-primary-700 hover:underline">
                 View All
               </button>
             </div>
@@ -452,7 +452,7 @@ export function DashboardPage() {
         <div className="card overflow-hidden">
           <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
             <h3 className="text-base font-semibold text-navy">Stale Leads Requiring Attention</h3>
-            <button type="button" onClick={() => navigate('/stale-leads')} className="text-xs font-semibold text-forest-700 hover:underline">
+            <button type="button" onClick={() => navigate('/stale-leads')} className="text-xs font-semibold text-primary-700 hover:underline">
               Open Stale Report
             </button>
           </div>
@@ -516,12 +516,12 @@ export function DashboardPage() {
       </div>
 
       {metrics.staleLeads.length > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 border-l-4 border-l-yellow-400 bg-amber-200 px-4 py-3 text-sm text-slate-900">
           <span className="inline-flex items-center gap-2 font-medium">
-            <AlertTriangle className="h-4 w-4 text-amber-600" />
+            <AlertTriangle className="h-4 w-4 text-amber-950" />
             You have {metrics.staleLeads.length} stale lead(s) inactive for {metrics.threshold}+ days.
           </span>
-          <button type="button" onClick={() => navigate('/stale-leads')} className="text-xs font-semibold text-amber-900 underline hover:text-amber-700">
+          <button type="button" onClick={() => navigate('/stale-leads')} className="text-xs font-semibold text-slate-900 underline hover:text-amber-950">
             Review Stale Leads
           </button>
         </div>
@@ -530,7 +530,7 @@ export function DashboardPage() {
       <div className="card p-5">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-forest-50 text-forest-800">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-50 text-primary-800">
               <TargetIcon className="h-5 w-5" />
             </div>
             <div>
@@ -541,7 +541,7 @@ export function DashboardPage() {
             </div>
           </div>
           {myTarget && (
-            <span className="text-sm font-bold text-forest-800">
+            <span className="text-sm font-bold text-primary-800">
               {myTarget.policies_issued} / {myTarget.target_policies} Policies
             </span>
           )}

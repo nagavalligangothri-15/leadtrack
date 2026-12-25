@@ -7,23 +7,23 @@ export default {
         sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif']
       },
       colors: {
-        forest: {
-          50: '#ECFDF3',
-          100: '#D1FAE5',
-          200: '#A7F3D0',
-          300: '#6EE7B7',
-          400: '#34D399',
-          500: '#10B981',
-          600: '#059669',
-          700: '#166534',
-          800: '#14532D',
-          900: '#0F3D21',
-          950: '#0A2916'
+        primary: {
+          50: '#F0F9FF',
+          100: '#E0F2FE',
+          200: '#BAE6FD',
+          300: '#7DD3FC',
+          400: '#38BDF8',
+          500: '#0EA5E9',
+          600: '#0284C7',
+          700: '#0369A1',
+          800: '#075985',
+          900: '#0C4A6E',
+          950: '#082F49'
         },
         surface: {
-          DEFAULT: '#F4F6F5',
+          DEFAULT: '#F0F9FF',
           card: '#FFFFFF',
-          muted: '#F8FAFC',
+          muted: '#E0F2FE',
           border: '#E2E8F0'
         },
         navy: {

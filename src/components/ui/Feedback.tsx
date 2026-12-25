@@ -34,15 +34,16 @@ export function StatCard({
   value: string | number;
   subtitle?: string;
   icon: React.ReactNode;
-  tone?: 'default' | 'emerald' | 'amber' | 'red' | 'sky';
+  tone?: 'default' | 'emerald' | 'amber' | 'red' | 'sky' | 'highlight';
   onClick?: () => void;
 }) {
   const toneStyles: Record<typeof tone, string> = {
-    default: 'bg-forest-50 text-forest-800',
+    default: 'bg-primary-50 text-primary-800',
     emerald: 'bg-emerald-50 text-emerald-700',
     amber: 'bg-amber-50 text-amber-700',
     red: 'bg-red-50 text-red-700',
-    sky: 'bg-sky-50 text-sky-700'
+    sky: 'bg-sky-50 text-sky-700',
+    highlight: 'bg-amber-200 text-amber-950'
   };
 
   const Wrapper = onClick ? 'button' : 'div';
@@ -51,7 +52,7 @@ export function StatCard({
       type={onClick ? 'button' : undefined}
       onClick={onClick}
       className={`card flex items-start justify-between gap-3 p-5 text-left transition-all ${
-        onClick ? 'cursor-pointer hover:border-forest-300 hover:shadow-md' : ''
+        onClick ? 'cursor-pointer hover:border-primary-300 hover:shadow-md' : ''
       }`}
     >
       <div className="min-w-0">
@@ -73,7 +74,7 @@ export function ProgressBar({ value, label }: { value: number; label?: string })
     safeVal >= 100
       ? 'bg-emerald-600'
       : safeVal >= 60
-        ? 'bg-forest-600'
+        ? 'bg-primary-600'
         : safeVal >= 30
           ? 'bg-amber-500'
           : 'bg-red-500';

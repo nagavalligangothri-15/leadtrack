@@ -189,7 +189,7 @@ export function ReportsPage() {
             type="button"
             onClick={() => setTab(t.key)}
             className={`whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
-              tab === t.key ? 'bg-forest-800 text-white' : 'text-slate-600 hover:bg-slate-100'
+              tab === t.key ? 'bg-primary-800 text-white' : 'text-slate-600 hover:bg-slate-100'
             }`}
           >
             {t.label}
@@ -269,7 +269,7 @@ export function ReportsPage() {
                   <tr key={l.id} className="hover:bg-slate-50/70">
                     <td className="px-4 py-3 font-mono text-xs text-slate-600">{l.lead_code}</td>
                     <td className="px-4 py-3">
-                      <button type="button" onClick={() => navigate(`/leads/${l.id}`)} className="font-medium text-navy hover:text-forest-800 hover:underline">
+                      <button type="button" onClick={() => navigate(`/leads/${l.id}`)} className="font-medium text-navy hover:text-primary-800 hover:underline">
                         {l.customer_name}
                       </button>
                     </td>
@@ -308,7 +308,7 @@ export function ReportsPage() {
                     <td className="px-4 py-3 font-semibold text-emerald-700">{r.issued}</td>
                     <td className="px-4 py-3 text-red-600">{r.lost}</td>
                     <td className="px-4 py-3 text-amber-700">{r.stale}</td>
-                    <td className="px-4 py-3 font-semibold text-forest-800">{r.conversion}%</td>
+                    <td className="px-4 py-3 font-semibold text-primary-800">{r.conversion}%</td>
                     <td className="px-4 py-3 font-semibold">{formatCurrency(r.issuedPremium, currency)}</td>
                   </tr>
                 ))}
@@ -337,10 +337,10 @@ export function ReportsPage() {
                     <td className="px-4 py-3 text-slate-600">{MONTHS.find((m) => m.value === t.month)?.label} {t.year}</td>
                     <td className="px-4 py-3">{t.target_policies}</td>
                     <td className="px-4 py-3 font-semibold text-emerald-700">{t.policies_issued}</td>
-                    <td className="px-4 py-3 font-bold text-forest-800">{t.achievement_pct}%</td>
+                    <td className="px-4 py-3 font-bold text-primary-800">{t.achievement_pct}%</td>
                     <td className="px-4 py-3 text-slate-600">{formatCurrency(t.target_premium, currency)}</td>
                     <td className="px-4 py-3 font-semibold text-emerald-700">{formatCurrency(t.issued_premium, currency)}</td>
-                    <td className="px-4 py-3 font-semibold text-forest-800">{t.premium_achievement_pct}%</td>
+                    <td className="px-4 py-3 font-semibold text-primary-800">{t.premium_achievement_pct}%</td>
                   </tr>
                 ))}
               </tbody>
@@ -386,7 +386,7 @@ export function ReportsPage() {
                     <td className="px-4 py-3 font-semibold text-navy">{r.source}</td>
                     <td className="px-4 py-3">{r.total}</td>
                     <td className="px-4 py-3 font-semibold text-emerald-700">{r.issued}</td>
-                    <td className="px-4 py-3 font-bold text-forest-800">{r.conversion}%</td>
+                    <td className="px-4 py-3 font-bold text-primary-800">{r.conversion}%</td>
                   </tr>
                 ))}
               </tbody>
@@ -408,7 +408,7 @@ export function ReportsPage() {
                 {staleRows.map((l) => (
                   <tr key={l.id} className="hover:bg-slate-50/70">
                     <td className="px-4 py-3">
-                      <button type="button" onClick={() => navigate(`/leads/${l.id}`)} className="font-semibold text-navy hover:text-forest-800 hover:underline">
+                      <button type="button" onClick={() => navigate(`/leads/${l.id}`)} className="font-semibold text-navy hover:text-primary-800 hover:underline">
                         {l.customer_name}
                       </button>
                     </td>

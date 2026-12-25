@@ -282,11 +282,11 @@ export function LeadsPage() {
               type="checkbox"
               checked={showArchived}
               onChange={(e) => setShowArchived(e.target.checked)}
-              className="rounded border-slate-300 text-forest-700 focus:ring-forest-500"
+              className="rounded border-slate-300 text-primary-700 focus:ring-primary-500"
             />
             Show archived leads
           </label>
-          <button type="button" onClick={clearFilters} className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-forest-800">
+          <button type="button" onClick={clearFilters} className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-primary-800">
             <RotateCcw className="h-3.5 w-3.5" />
             Reset Filters
           </button>
@@ -326,7 +326,7 @@ export function LeadsPage() {
                       <button
                         type="button"
                         onClick={() => navigate(`/leads/${lead.id}`)}
-                        className="truncate text-left text-sm font-semibold text-navy hover:text-forest-800 hover:underline"
+                        className="truncate text-left text-sm font-semibold text-navy hover:text-primary-800 hover:underline"
                       >
                         {lead.customer_name}
                       </button>
@@ -336,7 +336,7 @@ export function LeadsPage() {
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
                     <span>{lead.product_interest} · {lead.lead_source}</span>
-                    <span className="font-semibold text-forest-800">{formatCurrency(lead.expected_annual_premium, currency)}</span>
+                    <span className="font-semibold text-primary-800">{formatCurrency(lead.expected_annual_premium, currency)}</span>
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2 text-xs">
                     <div className="flex items-center gap-2 text-slate-500">
@@ -411,7 +411,7 @@ export function LeadsPage() {
                             <button
                               type="button"
                               onClick={() => navigate(`/leads/${lead.id}`)}
-                              className="font-semibold text-navy hover:text-forest-800 hover:underline"
+                              className="font-semibold text-navy hover:text-primary-800 hover:underline"
                             >
                               {lead.customer_name}
                             </button>
@@ -453,7 +453,7 @@ export function LeadsPage() {
                             type="button"
                             title="View Details"
                             onClick={() => navigate(`/leads/${lead.id}`)}
-                            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-forest-800"
+                            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-primary-800"
                           >
                             <Eye className="h-4 w-4" />
                           </button>

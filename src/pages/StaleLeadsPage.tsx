@@ -72,7 +72,7 @@ export function StaleLeadsPage() {
         />
       ) : (
         <div className="card overflow-hidden">
-          <div className="flex items-center gap-2 border-b border-amber-100 bg-amber-50/70 px-5 py-3 text-xs font-medium text-amber-800">
+          <div className="flex items-center gap-2 border-b border-yellow-400 bg-amber-200 px-5 py-3 text-xs font-medium text-slate-900">
             <AlertTriangle className="h-4 w-4" />
             <span>{staleLeads.length} lead(s) need immediate follow-up or stage review.</span>
           </div>
