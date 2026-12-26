@@ -1,184 +1,304 @@
-# LeadTrack — Insurance Sales Team Lead Management System
+# LeadTrack
 
-LeadTrack is a full-stack Lead Management System (CRM) built for insurance sales teams with three isolated user roles:
-- **Master Admin** (organization-wide visibility, DO management, master data, system settings)
-- **Admin / Development Officer (DO)** (strictly own team's agents, leads, targets, meetings, stale leads, reports)
-- **Agent** (strictly own leads, visits, notes, follow-ups, personal targets, meeting requests)
+**Lead and Target Tracking Portal for LIC Agents and Development Officers**
 
-> **Disclaimer:** All sample names, phone numbers, emails, and records are strictly fictional demonstration data. No real customer data, real insurer credentials, or insurer logos/branding are used.
+LeadTrack is a web-based lead and sales workflow application developed for Bluconn Internship Round 2. It provides insurance sales teams with tools to manage prospective customers, follow-ups, sales stages, monthly targets, and team meetings.
 
----
+The project is a demonstration application, not an official LIC product. All bundled sample records are fictional; do not use them to store real customer or policy information.
 
-## Tech Stack
+- **Live application:** [https://leadtrack-gamma.vercel.app](https://leadtrack-gamma.vercel.app)
+- **GitHub repository:** [nagavalligangothri-15/LeadTrack](https://github.com/nagavalligangothri-15/LeadTrack)
 
-- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, React Router v6, Lucide React
-- **Forms & Validation:** React Hook Form + Zod
-- **Analytics:** Recharts
-- **Backend / Security:** Supabase (PostgreSQL, Auth, Row Level Security)
-- **PWA:** `vite-plugin-pwa` (manifest, icons, service worker, offline fallback)
-- **Testing:** Vitest (unit tests for business logic, RBAC, stale detection, CSV export, validation)
-- **Deployment:** GitHub + Vercel (`vercel.json` included)
+## 1. Project Introduction
 
----
+LeadTrack is a single-page customer relationship management (CRM) application for tracking insurance leads from initial contact through policy issuance or closure. It supports three account roles: Master Admin, Development Officer (DO), and Agent. The frontend is built with React and TypeScript; Supabase provides authentication and the PostgreSQL data store in live mode.
 
-## Project Structure
+## 2. Project Overview
+
+The application presents role-scoped dashboards and workflows for leads, pipeline stages, monthly targets, meetings, and stale-lead follow-up. Master Admins can manage organization-level setup; DOs work with their assigned teams; Agents work with their own leads and activities.
+
+LeadTrack supports two runtime modes:
+
+- **Live Supabase mode:** Authentication and application data use the configured Supabase project.
+- **Local Demo Mode:** When Supabase credentials are not configured and demo mode is not explicitly disabled, the app uses fictional seed data stored in the browser. This mode includes role switching for demonstrations and is not a substitute for production authentication or database security.
+
+## 3. Problem Statement
+
+Lead information, follow-up dates, sales progress, and targets can be difficult to track when maintained in separate spreadsheets or communication channels. Teams also need a clear way to see who owns each lead and to limit access to records belonging to other teams.
+
+LeadTrack brings these workflows together in one interface and applies role-based scoping in both the application and the database.
+
+## 4. Project Objectives
+
+- Track leads, owners, contact details, product interest, sales stages, and follow-up dates.
+- Give Agents and DOs visibility into the records appropriate to their role and team.
+- Record lead activity and stage changes for review.
+- Compare issued policies and actual premium with monthly targets.
+- Support Agent-to-DO meeting requests and responses.
+- Provide a responsive, installable web experience and include an offline status page asset.
+- Keep live data access behind Supabase authentication, PostgreSQL permissions, and Row Level Security.
+
+## 5. Technologies Used
+
+| Area | Technologies |
+| --- | --- |
+| Frontend | React 18, TypeScript, Vite |
+| Styling and layout | Tailwind CSS, PostCSS |
+| Navigation | React Router |
+| Forms and validation | React Hook Form, Zod, `@hookform/resolvers` |
+| Charts and icons | Recharts, Lucide React |
+| Date handling | date-fns |
+| Backend and database | Supabase Auth, Supabase JavaScript client, PostgreSQL |
+| Progressive Web App | `vite-plugin-pwa`, Workbox service worker |
+| Tests | Vitest |
+| Hosting configuration | Vercel |
+
+## 6. System Architecture
 
 ```text
-src/
-  components/
-    leads/LeadFormModal.tsx
-    ui/ConfirmDialog.tsx
-    ui/Feedback.tsx
-    ui/Modal.tsx
-  contexts/
-    AuthContext.tsx
-    DataContext.tsx
-    ToastContext.tsx
-  hooks/
-    usePWAInstall.ts
-  layouts/
-    AppLayout.tsx
-  lib/
-    constants.ts
-    demoSeed.ts
-    supabase.ts
-  pages/
-    AgentsPage.tsx
-    DashboardPage.tsx
-    DOsPage.tsx
-    LeadDetailsPage.tsx
-    LeadsPage.tsx
-    LoginPage.tsx
-    MasterDataPage.tsx
-    MeetingsPage.tsx
-    PipelinePage.tsx
-    ReportsPage.tsx
-    SettingsPage.tsx
-    StaleLeadsPage.tsx
-    SystemPages.tsx
-    TargetsPage.tsx
-  routes/
-    ProtectedRoute.tsx
-  services/
-    dataService.ts
-  types/
-    index.ts
-  utils/
-    __tests__/businessLogic.test.ts
-    calculations.ts
-    validation.ts
-supabase/
-  migrations/
-    001_initial_schema.sql
-    002_rls_policies.sql
-    003_security_atomic_leads_actual_premium.sql
-    004_authenticated_agents_select.sql
-    005_complete_authenticated_permissions.sql
-    006_preserve_lead_audit_and_attribution.sql
-  seed.sql
-public/
-  favicon.svg
-  offline.html
-  icons/
-    icon-192.svg
-    icon-512.svg
+User's browser
+  |
+  +-- React single-page application
+  |     +-- Pages, components, contexts, and protected routes
+  |     +-- dataService for application data operations
+  |
+  +-- Supabase JavaScript client (live mode)
+        +-- Supabase Auth (email and password)
+        +-- PostgreSQL tables and target achievement view
+              +-- Row Level Security policies
+              +-- Authorized RPC functions and database triggers
+
+Vercel serves the compiled frontend and applies SPA routing rewrites.
+The PWA service worker caches application assets; its navigation behavior is described in the PWA section.
 ```
 
----
+The browser uses the Supabase URL and public anon key in live mode. Authenticated requests carry the user's session; database policies and functions enforce authorization. The project does not include a separate application server.
 
-## Local Setup
+## 7. Project Folder Structure
 
-```bash
+```text
+.
+|-- public/
+|   |-- offline.html
+|   |-- favicon.svg
+|   `-- icons/
+|       |-- icon-192.svg
+|       `-- icon-512.svg
+|-- src/
+|   |-- components/
+|   |   |-- leads/
+|   |   `-- ui/
+|   |-- contexts/                 # Authentication, data, and toast state
+|   |-- hooks/                    # PWA install hook
+|   |-- layouts/
+|   |-- lib/                      # Supabase client, constants, demo data
+|   |-- pages/                    # Dashboard and application screens
+|   |-- routes/                   # Protected route handling
+|   |-- services/                 # Data access and demo-mode behavior
+|   |   `-- __tests__/
+|   |-- test/                     # Test setup
+|   |-- types/
+|   `-- utils/                    # Validation and business calculations
+|       `-- __tests__/
+|-- supabase/
+|   |-- migrations/               # Database schema, RLS, and hardening
+|   `-- seed.sql                  # Fictional sample records
+|-- .env.example
+|-- package.json
+|-- vite.config.ts
+|-- vitest.config.ts
+|-- vercel.json
+|-- tailwind.config.js
+`-- README.md
+```
+
+The application screens include the dashboard, leads and lead details, pipeline, targets, meetings, stale leads, reports, Agent and DO management, master data, and settings. Access to some screens depends on the signed-in role.
+
+## 8. User Roles and Permissions
+
+| Role | Implemented access |
+| --- | --- |
+| **Master Admin** | Organization-wide records; manages DOs, Agents, master data, and system settings; can access reports and manage leads and team targets. |
+| **Development Officer (DO)** | Records for the assigned DO team; manages team Agents, leads, targets, and meeting responses; can access team reports. |
+| **Agent** | The Agent's own leads and related activities; can create and update assigned leads, record visits and notes, manage follow-ups, view personal target progress, and create or withdraw their own pending meeting requests. |
+
+The DO and Agent scopes come from their active profile-to-team links. Agents cannot manage team setup, archive leads, set team targets, or respond to meeting requests. Master Admin-only screens are restricted to that role.
+
+## 9. Main Features
+
+- Role-specific dashboard and data visibility.
+- Lead creation, details, editing, assignment, archival, and restoration.
+- Pipeline stages: New, Contacted, Met, Canvassing, DO Meeting, Proposal Submitted, Policy Issued, and Lost.
+- Search, filters, sorting, and CSV exports for supported lists and reports.
+- Follow-up dates, customer visits, lead notes, and stage history.
+- Configurable stale-lead threshold (14 days by default); archived, Policy Issued, and Lost leads are not marked stale.
+- Monthly policy and premium targets with progress calculations.
+- Meeting requests, responses, rescheduling, and outcomes.
+- Product, lead source, lead stage, Agent, DO, and system settings management where permitted.
+- Responsive layouts and a PWA installation prompt when the browser supports it.
+
+## 10. Lead Management Workflow
+
+1. An authenticated user opens the lead form. Client-side schemas validate required fields and input formats.
+2. The user enters customer details, product interest, source, expected premium, stage, and follow-up information. Agent-created leads are assigned to that Agent; a DO can assign a lead within the DO's team.
+3. In live mode, `dataService` calls the `create_lead` Supabase RPC. The function checks the authenticated account and assignment scope, then inserts the lead. The database supplies the lead code from `lead_code_seq`.
+4. Database triggers keep the lead's DO assignment consistent with its Agent, apply lead activity defaults, and record creation in `stage_history`.
+5. Users update the lead as it progresses. Meaningful activity updates the activity timestamp; visits and notes are associated with the lead.
+6. When a lead reaches Policy Issued, an actual annual premium is required. The app uses active, non-archived issued leads for target progress. Moving a lead out of Policy Issued removes it from the issued count.
+7. Leads can be archived rather than physically deleted, preserving related audit and activity records.
+
+The database's unique constraint protects `lead_code` values. **Deployment note:** `001_initial_schema.sql` starts `lead_code_seq` at 1001, while `seed.sql` inserts sample lead codes explicitly. Explicit values do not advance a PostgreSQL sequence, and the current migrations do not synchronize this sequence with existing lead codes. On a seeded or imported database, verify and synchronize the sequence before enabling live lead creation; otherwise a generated code may collide with an existing record.
+
+## 11. Database Design and Tables
+
+The migrations create the following tables in the `public` schema:
+
+| Table | Purpose |
+| --- | --- |
+| `profiles` | Application profile and role linked to a Supabase Auth user. |
+| `dos` | Development Officer details and team identity. |
+| `agents` | Agent details and the assigned DO team. |
+| `products` | Product catalog. |
+| `lead_sources` | Lead source catalog. |
+| `lead_stages` | Configurable stage labels and display properties. |
+| `system_settings` | Organization settings, stale threshold, currency, and fiscal-year start month. |
+| `leads` | Customer prospect details, generated code, ownership, premium, stage, and follow-up information. |
+| `stage_history` | Lead stage changes and actor/timestamp information. |
+| `visits` | Customer visit notes, outcomes, and optional follow-up dates. |
+| `lead_notes` | Lead activity notes. |
+| `targets` | Monthly Agent policy and premium targets, unique per Agent and period. |
+| `meetings` | Agent/DO meeting requests, status, scheduling, and outcome. |
+
+The schema also defines `user_role` and `meeting_status` enums, foreign keys, validation constraints, indexes, triggers, and the `target_achievement_view`. The view calculates target progress from leads and runs with caller permissions.
+
+## 12. Supabase Integration
+
+The Supabase client is initialized from `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. In live mode, the data service uses Supabase Auth, database queries, and RPC calls. The frontend does not use a service-role key.
+
+Apply the SQL files in order in the Supabase SQL Editor:
+
+1. `supabase/migrations/001_initial_schema.sql`
+2. `supabase/migrations/002_rls_policies.sql`
+3. `supabase/migrations/003_security_atomic_leads_actual_premium.sql`
+4. `supabase/migrations/004_authenticated_agents_select.sql`
+5. `supabase/migrations/005_complete_authenticated_permissions.sql`
+6. `supabase/migrations/006_preserve_lead_audit_and_attribution.sql`
+7. `supabase/seed.sql` for fictional demonstration data, if required
+
+Migration 003 creates a unique index on `(do_id, mobile_number)`. Before applying it to an existing database, check for duplicates:
+
+```sql
+SELECT do_id, mobile_number, COUNT(*) AS duplicate_count
+FROM public.leads
+GROUP BY do_id, mobile_number
+HAVING COUNT(*) > 1;
+```
+
+Resolve any returned rows using the authoritative customer records before applying migration 003; do not remove records without confirming which data should be retained.
+
+For live accounts, create users through **Supabase Dashboard → Authentication → Users**. Then adapt and run the optional profile-linking SQL block at the bottom of `supabase/seed.sql`. Update its sample email addresses and role/team mappings to match the actual Auth users and their intended profiles, DOs, and Agents. Confirm each profile role matches its linked team record. Public sign-up is not implemented in the app; manage account creation through the Supabase project.
+
+Before using a seeded database for lead creation, follow the sequence warning in [Lead Management Workflow](#10-lead-management-workflow). The README documents this risk; it does not apply a database repair.
+
+## 13. Authentication and Role-Based Access Control
+
+- Live users sign in with Supabase email and password.
+- An active `profiles` row with a valid role and matching DO or Agent link is required for application access.
+- `AuthContext` loads the Supabase session and associated profile; protected routes redirect signed-out or unauthorized users.
+- Roles are `master_admin`, `do`, and `agent`.
+- Application navigation and service-layer checks limit available actions. These checks improve the user experience but are not the security boundary; PostgreSQL RLS and database functions enforce live authorization.
+- Local Demo Mode uses a role selector and fictional records in browser storage. It is intended only for demonstrations.
+
+## 14. Row Level Security (RLS)
+
+Migration `002_rls_policies.sql` enables RLS on the application tables. Authorization helper functions resolve the active user's role, DO ID, and Agent ID. Policies scope team data to the Master Admin, the assigned DO, or the assigned Agent, according to the table and operation.
+
+Migration `003_security_atomic_leads_actual_premium.sql` further restricts direct lead inserts and exposes the `create_lead` RPC to authenticated users. The RPC validates account and assignment rules. Other database functions and triggers enforce business rules such as role/team consistency, issued-premium requirements, lead history, and meeting ownership. Migrations `004` and `005` grant the client the table privileges it needs without replacing RLS. Migration `006` preserves lead activity and enforces creator attribution.
+
+RLS behavior depends on applying the migrations to the correct Supabase project. The local unit tests do not prove live database policies; verify RLS in the deployed project with authenticated test accounts.
+
+## 15. Testing and Verification Results
+
+The following automated checks were run in the project workspace while preparing this documentation:
+
+| Command | Result |
+| --- | --- |
+| `npm test` | Passed: 31 tests across 2 test files. |
+| `npm run typecheck` | Passed: TypeScript reported no errors. |
+
+The unit tests cover business calculations, stale and follow-up detection, role scoping in the demo/service layer, lead and target validation, CSV formula-injection handling, and demo workflows.
+
+No live Supabase authentication, deployed RLS policy, database migration, production URL, or device/browser PWA installation test was performed for this documentation update.
+
+## 16. Progressive Web App (PWA) Features
+
+The Vite PWA plugin configures an installable web app manifest, SVG icons, an automatically updated service worker, and includes `offline.html` in the build. Workbox precaches application assets and uses `/index.html` as the navigation fallback. Although `offline.html` is included as an asset, it is not configured as that navigation fallback and is not automatically displayed when offline navigation fails. Google Fonts are cached at runtime.
+
+Offline data editing and synchronization are **not** implemented. Live Supabase operations require an internet connection.
+
+## 17. Mobile Installation Instructions
+
+Use the deployed HTTPS app or a locally hosted HTTPS environment. Installation options depend on the operating system and browser.
+
+- **Android (Chrome):** Open [LeadTrack](https://leadtrack-gamma.vercel.app). If Chrome offers installation, use the in-app **Install App** button or Chrome's **Install app** / **Add to Home screen** menu option.
+- **iPhone or iPad (Safari):** Open the app, tap **Share**, then choose **Add to Home Screen** if available. Verify installation on supported iOS devices. [index.html](./index.html) currently references an SVG `apple-touch-icon`; if the installed icon does not display correctly, a compatible icon asset may be needed.
+
+After installation, launch LeadTrack from the home-screen icon. Installing the PWA does not enable offline database synchronization.
+
+## 18. Local Installation and Setup
+
+Requirements: Node.js and npm versions compatible with the dependencies in `package.json`.
+
+In Windows PowerShell:
+
+```powershell
+git clone https://github.com/nagavalligangothri-15/LeadTrack.git
+Set-Location LeadTrack
 npm install
-cp .env.example .env
+Copy-Item .env.example .env
 npm run dev
 ```
 
-Open `http://localhost:5173`.
+Open the local URL printed by Vite (normally `http://localhost:5173`).
 
-### Running Modes
+To use **Local Demo Mode**, leave the example Supabase values unchanged and keep `VITE_ENABLE_DEMO_MODE=true`. To use live Supabase, replace the URL and anon key with the values from your own Supabase project before starting the app.
 
-1. **Live Supabase Mode (Production):**
-   Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in `.env` (never include `SUPABASE_SERVICE_ROLE_KEY`).
-   All authentication, data queries, triggers, and Row Level Security policies execute against Supabase PostgreSQL.
+## 19. Environment Variables
 
-2. **Local Demo Mode (No Supabase Credentials Required):**
-   When Supabase variables are absent (and `VITE_ENABLE_DEMO_MODE` is not `"false"`), LeadTrack starts in a clearly-labeled **Local Demo Mode** using fictional data persisted in `localStorage`. It provides a passwordless role switcher for testing Master Admin, DO 1, DO 2, Agent 1, Agent 2, and Agent 3 with the same RBAC isolation rules.
+| Variable | Purpose |
+| --- | --- |
+| `VITE_SUPABASE_URL` | Supabase project URL. |
+| `VITE_SUPABASE_ANON_KEY` | Supabase public anon key used by the browser client. |
+| `VITE_ENABLE_DEMO_MODE` | Enables the local demo fallback when credentials are not configured. Set to `false` in production. |
 
----
+The `.env.example` file contains placeholders, not working project credentials. Do not commit `.env` or put a Supabase service-role key in any `VITE_` variable or frontend file. The repository's `.gitignore` excludes local environment files.
 
-## Supabase Database Setup
+When Supabase credentials are present, the app uses Supabase even if demo mode is enabled. When credentials are absent and demo mode is explicitly `false`, the app does not fall back to the demo account selector.
 
-1. Create a new project in [Supabase](https://supabase.com/).
-2. In **Authentication → Settings**, disable public signups. There is no public signup flow in LeadTrack; create accounts only from the Supabase dashboard.
-3. Open **SQL Editor** and execute the scripts in this order:
-   1. `supabase/migrations/001_initial_schema.sql` — tables, constraints, indexes, triggers, and the initial target view
-   2. `supabase/migrations/002_rls_policies.sql` — RLS helpers and base role policies
-   3. `supabase/migrations/003_security_atomic_leads_actual_premium.sql` — profile/team-link validation, access hardening, atomic lead creation and stage history, same-team duplicate protection, actual-premium tracking, and meeting ownership checks
-   4. `supabase/migrations/004_authenticated_agents_select.sql` — grants authenticated users the table-level SELECT permission required for the profile RLS policy's agents subquery; existing agents RLS continues to restrict visible rows
-   5. `supabase/migrations/005_complete_authenticated_permissions.sql` — minimum client table privileges for authenticated requests; existing RLS policies continue to control all row access
-   6. `supabase/migrations/006_preserve_lead_audit_and_attribution.sql` — prevents physical lead deletion, preserves related history, and enforces server-owned creator attribution
-   7. `supabase/seed.sql` — fictional master data, DOs, agents, sample leads, targets, and meetings
-4. If this is an existing database, check for team/mobile duplicates before migration 003; its unique index intentionally fails rather than silently discarding duplicate leads:
-   ```sql
-   SELECT do_id, mobile_number, COUNT(*)
-   FROM public.leads
-   GROUP BY do_id, mobile_number
-   HAVING COUNT(*) > 1;
-   ```
-   Resolve any duplicate rows in the Supabase SQL Editor before applying migration 003. Existing issued leads without a verified actual premium remain without one; update those records with the actual value from your dummy/test data before relying on historical premium totals.
-5. In **Authentication → Users**, create the fictional test users manually with passwords you manage in Supabase (never commit or share passwords):
-   - `admin@leadtrack.demo`
-   - `do1@leadtrack.demo`
-   - `do2@leadtrack.demo`
-   - `agent1@leadtrack.demo`
-   - `agent2@leadtrack.demo`
-   - `agent3@leadtrack.demo`
-6. Run the commented profile-linking SQL block at the bottom of `supabase/seed.sql` to link `auth.users` → `public.profiles` → `public.dos` / `public.agents`. The profile role must match its linked row (`master_admin`, `do`, or `agent`); an account must not be linked to both a DO and an Agent.
-7. Copy **Project URL** and **anon public key** into local `.env` and Vercel Environment Variables. Never use a service-role key in frontend configuration.
+## 20. Production Deployment
 
----
+The configured production URL is [https://leadtrack-gamma.vercel.app](https://leadtrack-gamma.vercel.app).
 
-## Key Security & Business Rules
+To deploy with Vercel:
 
-- **Database-level RLS:** Every table has Row Level Security enabled. DOs cannot read/write another DO's team; Agents cannot access another Agent's leads or admin tables.
-- **Lead archival:** Leads are archived or restored instead of physically deleted, preserving stage history, visits, and notes.
-- **No Service Role Keys in Frontend:** Only `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are referenced.
-- **Team Consistency Triggers:** PostgreSQL triggers force `leads.do_id`, `targets.do_id`, and `meetings.do_id` to always match the assigned agent's `do_id`.
-- **Same-Team Duplicate Protection:** A unique database index prevents duplicate mobile numbers within a Development Officer team, including concurrent requests; the client returns a generic duplicate message without reading another agent's notes.
-- **Stage History Audit Trail:** Database triggers record every lead creation and stage change in the same transaction, including previous/new stage, the authenticated actor, and timestamp. Direct client inserts into `stage_history` are denied.
-- **Actual Premium Tracking:** Expected and actual annual premium are separate. Issuing a policy requires an actual premium; moving it out of `Policy Issued` clears the active issued premium so policy and premium totals recalculate.
-- **Meeting Ownership:** Database triggers ensure a meeting's linked lead belongs to that exact agent and DO team; agents can withdraw only their own pending requests.
-- **Deactivation:** Inactive profiles and inactive team records are excluded by database authorization helpers. Users cannot reactivate themselves or change their own role.
-- **14-Day Stale Lead Detection:** Configurable via Master Admin Settings (default 14 days). Meaningful activities (stage change, note, visit, follow-up update) refresh `last_activity_at`. `Policy Issued` and `Lost` leads are never marked stale.
-- **Zero-Target Safe Calculations:** `safePercent()` prevents `NaN`/`Infinity`. Target actuals count only unique active leads currently in `Policy Issued` stage; moving a lead away automatically decrements the count.
-- **CSV Formula Injection Protection:** Exported cells starting with `=`, `+`, `-`, `@`, `\t`, or `\r` are safely neutralized.
+1. Import the verified [GitHub repository](https://github.com/nagavalligangothri-15/LeadTrack) into Vercel.
+2. Use the Vite framework preset.
+3. Set the build command to `npm run build` and the output directory to `dist`.
+4. Configure `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, and `VITE_ENABLE_DEMO_MODE=false` in the Vercel project environment.
+5. Confirm that the Supabase migrations and account/profile links are set up in the intended Supabase project before testing live flows.
 
----
+`vercel.json` configures SPA rewrites and response headers, including content-type sniffing protection, frame protection, and a referrer policy. It also configures service-worker caching behavior.
 
-## Scripts
+## 21. Future Enhancements
 
-- `npm run dev` — Start Vite dev server
-- `npm run typecheck` — TypeScript type check (`tsc --noEmit`)
-- `npm test` — Run Vitest unit test suite
-- `npm run build` — Production build + PWA service worker generation
-- `npm run preview` — Preview production build locally
+The following are possible future improvements and are not described as existing functionality:
 
----
+- Add offline lead drafts and conflict-aware synchronization.
+- Add automated integration tests against an isolated Supabase project, including RLS and RPC checks.
+- Add sequence synchronization to the database deployment process for databases seeded with explicit lead codes.
+- Expand accessibility and end-to-end browser testing.
+- Add additional reporting and configurable workflow options based on user feedback.
 
-## Vercel Deployment
+## 22. Conclusion
 
-1. Push this repository to GitHub (`.env` is gitignored).
-2. Import the repository into **Vercel**.
-3. Framework preset: **Vite** (`npm run build`, output directory `dist`).
-4. Add Environment Variables:
-   - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_ANON_KEY`
-   - `VITE_ENABLE_DEMO_MODE` = `false` (required for production; missing Supabase configuration fails closed instead of using demo authentication)
-5. Deploy! `vercel.json` handles SPA routing rewrites, security headers, and service worker caching.
-
----
-
-## PWA Notes
-
-LeadTrack includes a Web App Manifest, SVG app icons (`192x192`, `512x512`), an install prompt button when supported by the browser, and an offline fallback page (`offline.html`). **Full offline data synchronization is not implemented in this version** — live database sync requires an active internet connection.
+LeadTrack brings lead tracking, follow-up activities, team targets, and meeting workflows into a responsive role-based application. Its live mode relies on Supabase authentication and PostgreSQL authorization, while Local Demo Mode supports evaluation with fictional records. Production use requires correct Supabase setup, RLS verification, and attention to the documented lead-code sequence deployment note.
