@@ -16,7 +16,7 @@ export function ProtectedRoute({ children, allowedRoles }: ProtectedRouteProps) 
     return (
       <div className="flex min-h-screen items-center justify-center bg-surface">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-9 w-9 animate-spin rounded-full border-4 border-forest-200 border-t-forest-800" />
+          <div className="h-9 w-9 animate-spin rounded-full border-4 border-primary-200 border-t-primary-800" />
           <p className="text-sm font-medium text-slate-600">Loading LeadTrack…</p>
         </div>
       </div>

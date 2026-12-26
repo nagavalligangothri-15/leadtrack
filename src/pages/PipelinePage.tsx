@@ -146,7 +146,7 @@ export function PipelinePage() {
                           <button
                             type="button"
                             onClick={() => navigate(`/leads/${lead.id}`)}
-                            className="text-left text-sm font-semibold text-navy hover:text-forest-800 hover:underline"
+                            className="text-left text-sm font-semibold text-navy hover:text-primary-800 hover:underline"
                           >
                             {lead.customer_name}
                           </button>
@@ -162,7 +162,7 @@ export function PipelinePage() {
                         </div>
                         <p className="mt-1 text-xs text-slate-500">{lead.product_interest}</p>
                         <div className="mt-2.5 flex items-center justify-between text-xs">
-                          <span className="font-semibold text-forest-800">
+                          <span className="font-semibold text-primary-800">
                             {formatCurrency(lead.expected_annual_premium, currency)}
                           </span>
                           <span className="truncate text-slate-500">{agentMap.get(lead.agent_id) ?? ''}</span>
@@ -172,7 +172,7 @@ export function PipelinePage() {
                             aria-label={`Move ${lead.customer_name} to stage`}
                             value={lead.stage}
                             onChange={(e) => openTransition(lead, e.target.value as LeadStageName)}
-                            className="w-full rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-xs text-slate-700 focus:border-forest-600 focus:outline-none"
+                            className="w-full rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-xs text-slate-700 focus:border-primary-600 focus:outline-none"
                           >
                             {LEAD_STAGES.map((st) => (
                               <option key={st} value={st}>Move to: {st}</option>
@@ -201,8 +201,8 @@ export function PipelinePage() {
           <div className="space-y-4">
             <div className="flex items-center justify-between rounded-lg bg-slate-50 p-3 text-sm">
               <span className="font-medium text-slate-600">{transition.lead.stage}</span>
-              <MoveRight className="h-4 w-4 text-forest-700" />
-              <span className="font-semibold text-forest-800">{transition.targetStage}</span>
+              <MoveRight className="h-4 w-4 text-primary-700" />
+              <span className="font-semibold text-primary-800">{transition.targetStage}</span>
             </div>
             <div>
               <label className="label-text">Optional Transition Notes</label>

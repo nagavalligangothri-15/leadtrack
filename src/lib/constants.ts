@@ -77,8 +77,8 @@ export const ROLE_LABELS: Record<UserRole, string> = {
 };
 
 export const ROLE_BADGE_STYLES: Record<UserRole, string> = {
-  master_admin: 'bg-forest-800 text-white',
-  do: 'bg-emerald-100 text-forest-800',
+  master_admin: 'bg-primary-800 text-white',
+  do: 'bg-sky-100 text-primary-800',
   agent: 'bg-slate-100 text-slate-700'
 };
 

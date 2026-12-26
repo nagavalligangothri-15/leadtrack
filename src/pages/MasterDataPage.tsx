@@ -35,7 +35,7 @@ export function MasterDataPage() {
       name: item?.name ?? '',
       category: item?.category ?? 'Protection',
       description: item?.description ?? '',
-      color: item?.color ?? '#14532D',
+      color: item?.color ?? '#0284C7',
       is_active: item?.is_active ?? true
     });
     setModalOpen(true);
@@ -68,7 +68,7 @@ export function MasterDataPage() {
         await saveLeadStage(
           user,
           {
-            color: values.color || '#14532D',
+            color: values.color || '#0284C7',
             is_active: values.is_active
           },
           editingId
@@ -108,7 +108,7 @@ export function MasterDataPage() {
             type="button"
             onClick={() => setTab(t.key)}
             className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
-              tab === t.key ? 'bg-forest-800 text-white' : 'text-slate-600 hover:bg-slate-100'
+              tab === t.key ? 'bg-primary-800 text-white' : 'text-slate-600 hover:bg-slate-100'
             }`}
           >
             {t.label}
@@ -256,7 +256,7 @@ export function MasterDataPage() {
             </div>
           )}
           <label className="inline-flex items-center gap-2 text-sm text-slate-700">
-            <input type="checkbox" className="rounded border-slate-300 text-forest-700" {...form.register('is_active')} />
+            <input type="checkbox" className="rounded border-slate-300 text-primary-700" {...form.register('is_active')} />
             Active
           </label>
           <div className="flex justify-end gap-2 pt-2">

@@ -269,7 +269,7 @@ export function LeadDetailsPage() {
               </div>
               <div>
                 <p className="text-slate-500">Expected Premium</p>
-                <p className="mt-0.5 font-semibold text-forest-800">{formatCurrency(lead.expected_annual_premium, currency)}</p>
+                <p className="mt-0.5 font-semibold text-primary-800">{formatCurrency(lead.expected_annual_premium, currency)}</p>
               </div>
               {lead.actual_annual_premium !== null && lead.actual_annual_premium !== undefined && (
                 <div>
@@ -359,7 +359,7 @@ export function LeadDetailsPage() {
           {/* Log Visit */}
           <div className="card p-5">
             <div className="mb-3 flex items-center gap-2">
-              <CalendarPlus className="h-[18px] w-[18px] text-forest-700" />
+              <CalendarPlus className="h-[18px] w-[18px] text-primary-700" />
               <h3 className="text-base font-semibold text-navy">Record Customer Visit</h3>
             </div>
             <form onSubmit={visitForm.handleSubmit(handleAddVisit)} className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -403,7 +403,7 @@ export function LeadDetailsPage() {
           {/* Add Note */}
           <div className="card p-5">
             <div className="mb-3 flex items-center gap-2">
-              <MessageSquarePlus className="h-[18px] w-[18px] text-forest-700" />
+              <MessageSquarePlus className="h-[18px] w-[18px] text-primary-700" />
               <h3 className="text-base font-semibold text-navy">Add Activity Note</h3>
             </div>
             <form onSubmit={noteForm.handleSubmit(handleAddNote)} className="flex flex-col gap-2 sm:flex-row">
@@ -425,7 +425,7 @@ export function LeadDetailsPage() {
           {/* Stage History */}
           <div className="card p-5">
             <div className="mb-3 flex items-center gap-2">
-              <History className="h-[18px] w-[18px] text-forest-700" />
+              <History className="h-[18px] w-[18px] text-primary-700" />
               <h3 className="text-base font-semibold text-navy">Stage History ({history.length})</h3>
             </div>
             {history.length === 0 ? (
@@ -434,7 +434,7 @@ export function LeadDetailsPage() {
               <ol className="relative space-y-4 border-l border-slate-200 pl-5">
                 {history.map((entry) => (
                   <li key={entry.id} className="relative">
-                    <span className="absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full bg-forest-700 ring-4 ring-white" />
+                    <span className="absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full bg-primary-700 ring-4 ring-white" />
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <p className="text-sm font-semibold text-navy">
                         {entry.previous_stage ? `${entry.previous_stage} → ` : 'Created as '}

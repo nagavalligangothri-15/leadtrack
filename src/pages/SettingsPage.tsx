@@ -92,7 +92,7 @@ export function SettingsPage() {
 
       <div className="card space-y-3 p-6">
         <div className="flex items-center gap-2.5">
-          <Database className="h-5 w-5 text-forest-800" />
+          <Database className="h-5 w-5 text-primary-800" />
           <h3 className="text-base font-semibold text-navy">Backend Connection Status</h3>
         </div>
         <div className="rounded-lg bg-slate-50 p-4 text-sm text-slate-700">

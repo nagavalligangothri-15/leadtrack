@@ -28,7 +28,7 @@ export function NotFoundPage() {
   return (
     <div className="flex min-h-[70vh] items-center justify-center p-6">
       <div className="card max-w-md p-8 text-center">
-        <p className="text-4xl font-bold text-forest-800">404</p>
+        <p className="text-4xl font-bold text-primary-800">404</p>
         <h1 className="mt-2 text-xl font-bold text-navy">Page Not Found</h1>
         <p className="mt-2 text-sm text-slate-600">
           The page you requested does not exist or has been moved.

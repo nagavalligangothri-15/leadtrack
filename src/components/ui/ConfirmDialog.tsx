@@ -29,7 +29,7 @@ export function ConfirmDialog({
       <div className="flex items-start gap-3">
         <div
           className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
-            variant === 'danger' ? 'bg-red-50 text-red-600' : 'bg-forest-50 text-forest-700'
+            variant === 'danger' ? 'bg-red-50 text-red-600' : 'bg-primary-50 text-primary-700'
           }`}
         >
           <AlertTriangle className="h-5 w-5" />
